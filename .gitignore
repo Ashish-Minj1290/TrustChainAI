@@ -16,3 +16,7 @@ brag-output/
 launch-film/
 *.db
 *.pkl
+
+# kept locally, not published
+ppt.md
+docs/TrustChain-AI-Presentation.*
