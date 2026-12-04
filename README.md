@@ -1,5 +1,9 @@
 # TrustChain AI — Self-Auditing Loan Decision Engine
 
+[![TrustChain AI in 22 seconds: a lie in the application is caught, the source trust drops, and a tampered ledger record is detected. Click for the full-quality video](docs/TrustChain-AI-brag.gif)](docs/TrustChain-AI-brag.mp4)
+
+*22-second demo. Click it for the full-quality MP4.*
+
 TrustChain AI doesn't stop at `APPROVE`. Every decision comes with a machine-readable, tamper-evident audit trail:
 
 ```
@@ -26,7 +30,13 @@ Decisions are **APPROVE / REJECT / REFER**. REFER means "a human should look": l
 
 ## Architecture
 
-![TrustChain AI architecture: the React UI calls the FastAPI backend; the decision engine uses the risk model (or an LLM in AI mode) and appends every trace to the hash-chained SQLite ledger; the feedback loop records outcomes, updates source trust and retrains the model](docs/architecture.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture-flow-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/architecture-flow-light.svg">
+  <img alt="Animated TrustChain AI workflow: the React UI calls the FastAPI backend; the decision engine uses the risk model (or an LLM in AI mode) and appends every trace to the hash-chained SQLite ledger; the feedback loop records outcomes, updates source trust and retrains the model" src="docs/architecture-flow-dark.svg">
+</picture>
+
+*The animation walks through one decision in four steps: request, audit and decide, seal in the ledger, learn from outcomes. A static version is in [docs/architecture.svg](docs/architecture.svg).*
 
 Inside the decision engine:
 
