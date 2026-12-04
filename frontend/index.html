@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TrustChain AI</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- apply the saved theme before first paint, so light users don't see a dark flash -->
+    <script>document.documentElement.dataset.theme = localStorage.getItem('theme') || 'dark'</script>
+    <!-- paint the theme background before the stylesheet arrives, so there is no white flash -->
+    <style>html { background: #05060a; } html[data-theme="light"] { background: #eef1f8; }</style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

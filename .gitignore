@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+.pytest_cache/
+backend/data/
+node_modules/
+frontend/dist/
+.env
+
+# local tooling and promo output, not project source
+.agents/
+.claude/
+.archify/
+.vscode/
+skills-lock.json
+brag-output/
+launch-film/
+*.db
+*.pkl
