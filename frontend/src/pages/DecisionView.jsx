@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Background, Controls, MarkerType, ReactFlow } from '@xyflow/react'
-import { api, pct } from '../api.js'
+import { API_BASE, api, pct } from '../api.js'
 import { DecisionBadge, Icon, Kpi, Meter } from '../ui.jsx'
 import { SOURCE_META } from './NewDecision.jsx'
 
@@ -131,7 +131,7 @@ function SecondOpinion({ id }) {
     ctrl.current = new AbortController()
     setState({ status: 'loading', text: '', via: '', error: '' })
     try {
-      const res = await fetch(`/api/decisions/${id}/review`, { method: 'POST', signal: ctrl.current.signal })
+      const res = await fetch(`${API_BASE}/api/decisions/${id}/review`, { method: 'POST', signal: ctrl.current.signal })
       if (!res.ok) {
         const body = await res.json().catch(() => ({}))
         throw new Error(body.detail ?? res.statusText)

@@ -1,8 +1,10 @@
+import os
 from collections import Counter
 from typing import Literal
 
 import numpy as np
 from fastapi import APIRouter, FastAPI, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
@@ -12,6 +14,9 @@ from . import data_gen, engine, explain, feedback, importer, ledger, risk_model
 explain.load_env_file()  # AI provider keys from backend/.env, if present
 
 app = FastAPI(title="TrustChain AI", description="Self-auditing loan decision engine")
+# The frontend is hosted separately (Vercel). CORS_ORIGINS: comma-separated allowed origins, e.g. https://your-app.vercel.app
+app.add_middleware(CORSMiddleware, allow_methods=["*"], allow_headers=["*"],
+                   allow_origins=[o.strip().rstrip("/") for o in os.environ.get("CORS_ORIGINS", "*").split(",") if o.strip()])
 api = APIRouter(prefix="/api")
 _rng = np.random.default_rng()
 
@@ -229,3 +234,4 @@ def stats():
 
 
 app.include_router(api)
+
